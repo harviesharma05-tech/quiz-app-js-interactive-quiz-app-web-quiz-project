@@ -1,170 +1,32 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Quiz App</title>
-
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #1f1f1f;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      margin: 0;
-    }
-
-    .quiz-container {
-      background: #2d2d2d;
-      width: 400px;
-      padding: 25px;
-      border-radius: 15px;
-      box-shadow: 0 0 15px rgba(0,0,0,0.5);
-      color: white;
-    }
-
-    h2 {
-      margin-bottom: 20px;
-    }
-
-    .option {
-      background: #444;
-      padding: 12px;
-      margin: 10px 0;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .option:hover {
-      background: #555;
-    }
-
-    button {
-      width: 100%;
-      padding: 12px;
-      margin-top: 20px;
-      border: none;
-      border-radius: 8px;
-      background: #28a745;
-      color: white;
-      font-size: 16px;
-      cursor: pointer;
-    }
-
-    button:hover {
-      opacity: 0.9;
-    }
-
-    #score {
-      text-align: center;
-      font-size: 22px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weather App</title>
+<link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-  <div class="quiz-container">
+<div class="container">
 
-    <h2 id="question">Question Text</h2>
+    <h1>🌦️ Weather App</h1>
 
-    <div class="option" onclick="checkAnswer(this)">Option 1</div>
-    <div class="option" onclick="checkAnswer(this)">Option 2</div>
-    <div class="option" onclick="checkAnswer(this)">Option 3</div>
-    <div class="option" onclick="checkAnswer(this)">Option 4</div>
+    <div class="search-box">
+        <input
+            type="text"
+            id="city"
+            placeholder="Enter City Name">
 
-    <button onclick="nextQuestion()">Next Question</button>
+        <button onclick="getWeather()">
+            Search
+        </button>
+    </div>
 
-    <h3 id="score"></h3>
+    <div id="weather" class="weather-card"></div>
 
-  </div>
+</div>
 
-  <script>
-
-    const quizData = [
-      {
-        question: "Which language is used for web development?",
-        options: ["Python", "HTML", "C", "Java"],
-        answer: "HTML"
-      },
-
-      {
-        question: "Which company created Java?",
-        options: ["Microsoft", "Sun Microsystems", "Google", "Apple"],
-        answer: "Sun Microsystems"
-      },
-
-      {
-        question: "What does CSS stand for?",
-        options: [
-          "Computer Style Sheets",
-          "Creative Style System",
-          "Cascading Style Sheets",
-          "Colorful Style Sheets"
-        ],
-        answer: "Cascading Style Sheets"
-      }
-    ];
-
-    let currentQuestion = 0;
-    let score = 0;
-
-    const questionElement = document.getElementById("question");
-    const options = document.querySelectorAll(".option");
-    const scoreElement = document.getElementById("score");
-
-    function loadQuestion() {
-
-      let currentQuiz = quizData[currentQuestion];
-
-      questionElement.innerText = currentQuiz.question;
-
-      options.forEach((option, index) => {
-        option.innerText = currentQuiz.options[index];
-      });
-    }
-
-    function checkAnswer(selectedOption) {
-
-      let answer = quizData[currentQuestion].answer;
-
-      if(selectedOption.innerText === answer) {
-        score++;
-      }
-
-      options.forEach(option => {
-        option.style.pointerEvents = "none";
-      });
-    }
-
-    function nextQuestion() {
-
-      currentQuestion++;
-
-      if(currentQuestion < quizData.length) {
-
-        loadQuestion();
-
-        options.forEach(option => {
-          option.style.pointerEvents = "auto";
-        });
-
-      } else {
-
-        document.querySelector(".quiz-container").innerHTML = `
-          <h1 id="score">
-            Your Score: ${score}/${quizData.length}
-          </h1>
-        `;
-      }
-    }
-
-    loadQuestion();
-
-  </script>
-
+<script src="script.js"></script>
 </body>
 </html>
